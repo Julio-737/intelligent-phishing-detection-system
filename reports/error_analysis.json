@@ -1,0 +1,928 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-05T18:30:39.048784",
+    "test_samples": 4026,
+    "eval_es_samples": 60
+  },
+  "test_set_analysis": {
+    "models": {
+      "svm": {
+        "model_name": "Baseline (TF-IDF + LinearSVC)",
+        "false_positives": 2,
+        "false_negatives": 5,
+        "total_errors": 7,
+        "by_source": {
+          "enron": {
+            "total": 2322,
+            "false_positives": 2,
+            "false_negatives": 0
+          },
+          "ling": {
+            "total": 361,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "nazario": {
+            "total": 234,
+            "false_positives": 0,
+            "false_negatives": 4
+          },
+          "nigerian_fraud": {
+            "total": 495,
+            "false_positives": 0,
+            "false_negatives": 1
+          },
+          "spamassassin": {
+            "total": 614,
+            "false_positives": 0,
+            "false_negatives": 0
+          }
+        },
+        "false_positive_examples": [
+          {
+            "id": "TEST-3615",
+            "source": "enron",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 1.0,
+            "band": "ALTO",
+            "snippet": "investment to all whom it may concern : i keep receiving such unsolicited messages ( please , see below ) that represent an obvious scam . is there any way to block out the mess..."
+          },
+          {
+            "id": "TEST-0416",
+            "source": "enron",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.8033,
+            "band": "ALTO",
+            "snippet": "request for payroll reclassification the following payroll reclassification request has been submitted for your approval . click on this link to view document - - >"
+          }
+        ],
+        "false_negative_examples": [
+          {
+            "id": "TEST-2230",
+            "source": "nazario",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0015,
+            "band": "BAJO",
+            "snippet": "someone has your password Security Alert Dear [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAI..."
+          },
+          {
+            "id": "TEST-0742",
+            "source": "nazario",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0047,
+            "band": "BAJO",
+            "snippet": "DON'T DELETE THIS MESSAGE -- FOLDER INTERNAL DATA This text is part of the internal format of your mail folder, and is not a real message. It is created automatically by the mai..."
+          },
+          {
+            "id": "TEST-1536",
+            "source": "nigerian_fraud",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0065,
+            "band": "BAJO",
+            "snippet": "Re: Monkey costumes No luck this weekend with light colored or brown sweats. We looked in the mall, target and kohl's and only some dark colored sweats. There are lots of clothe..."
+          },
+          {
+            "id": "TEST-1520",
+            "source": "nazario",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0129,
+            "band": "BAJO",
+            "snippet": "Important Notification <area shape=\"rect\" coords=\"515,591,516,592\" alt=\""
+          }
+        ]
+      },
+      "bilstm": {
+        "model_name": "Modelo Avanzado (BiLSTM Optimizado)",
+        "false_positives": 9,
+        "false_negatives": 16,
+        "total_errors": 25,
+        "by_source": {
+          "enron": {
+            "total": 2322,
+            "false_positives": 8,
+            "false_negatives": 0
+          },
+          "ling": {
+            "total": 361,
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "nazario": {
+            "total": 234,
+            "false_positives": 0,
+            "false_negatives": 9
+          },
+          "nigerian_fraud": {
+            "total": 495,
+            "false_positives": 0,
+            "false_negatives": 7
+          },
+          "spamassassin": {
+            "total": 614,
+            "false_positives": 0,
+            "false_negatives": 0
+          }
+        },
+        "false_positive_examples": [
+          {
+            "id": "TEST-1708",
+            "source": "ling",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.9978,
+            "band": "ALTO",
+            "snippet": "franz boas dear fellow linguists . i am a graduate student in taichung , taiwan . recently , i am interested in boas ' life , personality , and work . it is not easy to find the..."
+          },
+          {
+            "id": "TEST-3081",
+            "source": "enron",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.9975,
+            "band": "ALTO",
+            "snippet": "your confirmation is needed please respond to energy news live daily update confirmation from lyris listmanager please reply to this email message to confirm your subscription t..."
+          },
+          {
+            "id": "TEST-2921",
+            "source": "enron",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.9974,
+            "band": "ALTO",
+            "snippet": "fortnightly on - line dear mr . kaminski , this is to inform you that your \" public utilities fortnightly \" on - line subscription is now ready for your use . this on - line ser..."
+          },
+          {
+            "id": "TEST-2636",
+            "source": "enron",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.9951,
+            "band": "ALTO",
+            "snippet": "your confirmation is needed please reply to this email message to confirm your subscription to enl - dailyupdate - txt . your email address has been entered for a subscription t..."
+          }
+        ],
+        "false_negative_examples": [
+          {
+            "id": "TEST-1513",
+            "source": "nigerian_fraud",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0022,
+            "band": "BAJO",
+            "snippet": "\" Please add me to your mailing list. \" \"How to turn �3 into �10,000\" This is not a get rich quick scheme, but with a little effort will make a nice little return - perhaps pay..."
+          },
+          {
+            "id": "TEST-1536",
+            "source": "nigerian_fraud",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0039,
+            "band": "BAJO",
+            "snippet": "Re: Monkey costumes No luck this weekend with light colored or brown sweats. We looked in the mall, target and kohl's and only some dark colored sweats. There are lots of clothe..."
+          },
+          {
+            "id": "TEST-2988",
+            "source": "nazario",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0041,
+            "band": "BAJO",
+            "snippet": "RE: Maintenance Services. To All, Due to routine maintenance and enhancements, the following programs or systems access will not be available for use. Network Systems Access fro..."
+          },
+          {
+            "id": "TEST-2205",
+            "source": "nigerian_fraud",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.008,
+            "band": "BAJO",
+            "snippet": "letter for business 薇牡 Hello, Dear Madam and or gentlemen, We are pleased to introduce ourselves as Beijing Hui man Science & Technology Co., Ltd. We are located in capital Beij..."
+          }
+        ]
+      },
+      "hybrid": {
+        "model_name": "Modelo Optimizado (Ensamble Híbrido v2 10f)",
+        "false_positives": 3,
+        "false_negatives": 5,
+        "total_errors": 8,
+        "by_source": {
+          "enron": {
+            "total": 2322,
+            "false_positives": 3,
+            "false_negatives": 0
+          },
+          "ling": {
+            "total": 361,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "nazario": {
+            "total": 234,
+            "false_positives": 0,
+            "false_negatives": 4
+          },
+          "nigerian_fraud": {
+            "total": 495,
+            "false_positives": 0,
+            "false_negatives": 1
+          },
+          "spamassassin": {
+            "total": 614,
+            "false_positives": 0,
+            "false_negatives": 0
+          }
+        },
+        "false_positive_examples": [
+          {
+            "id": "TEST-3615",
+            "source": "enron",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.9166,
+            "band": "ALTO",
+            "snippet": "investment to all whom it may concern : i keep receiving such unsolicited messages ( please , see below ) that represent an obvious scam . is there any way to block out the mess..."
+          },
+          {
+            "id": "TEST-0416",
+            "source": "enron",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.7558,
+            "band": "ALTO",
+            "snippet": "request for payroll reclassification the following payroll reclassification request has been submitted for your approval . click on this link to view document - - >"
+          },
+          {
+            "id": "TEST-1006",
+            "source": "enron",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.5418,
+            "band": "MEDIO",
+            "snippet": "payroll distribution notice a delay has been experienced in the receipt of payroll direct deposit advices for today ' s payday . your payroll direct deposit advice will be avail..."
+          }
+        ],
+        "false_negative_examples": [
+          {
+            "id": "TEST-1536",
+            "source": "nigerian_fraud",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0007,
+            "band": "BAJO",
+            "snippet": "Re: Monkey costumes No luck this weekend with light colored or brown sweats. We looked in the mall, target and kohl's and only some dark colored sweats. There are lots of clothe..."
+          },
+          {
+            "id": "TEST-0742",
+            "source": "nazario",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0014,
+            "band": "BAJO",
+            "snippet": "DON'T DELETE THIS MESSAGE -- FOLDER INTERNAL DATA This text is part of the internal format of your mail folder, and is not a real message. It is created automatically by the mai..."
+          },
+          {
+            "id": "TEST-2988",
+            "source": "nazario",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.1291,
+            "band": "BAJO",
+            "snippet": "RE: Maintenance Services. To All, Due to routine maintenance and enhancements, the following programs or systems access will not be available for use. Network Systems Access fro..."
+          },
+          {
+            "id": "TEST-2230",
+            "source": "nazario",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.1335,
+            "band": "BAJO",
+            "snippet": "someone has your password Security Alert Dear [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAIL], [EMAI..."
+          }
+        ]
+      }
+    },
+    "complementarity": {
+      "svm_errors_fixed_by_hybrid": 0,
+      "bilstm_errors_fixed_by_hybrid": 20,
+      "hybrid_new_errors_not_in_svm": 1,
+      "shared_errors_all_three_models": 4
+    }
+  },
+  "eval_es_novafin_analysis": {
+    "raw_models": {
+      "svm": {
+        "model_name": "Baseline (TF-IDF + LinearSVC)",
+        "summary": {
+          "accuracy": 0.833333,
+          "f1_macro": 0.833148,
+          "recall_phishing": 0.8,
+          "fpr": 0.133333,
+          "confusion_matrix": {
+            "tn": 26,
+            "fp": 4,
+            "fn": 6,
+            "tp": 24
+          }
+        },
+        "false_positives": 4,
+        "false_negatives": 6,
+        "by_scenario": {
+          "adjunto_ejecutable_o_comprimido": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 3
+          },
+          "borde_legitimo_palabras_sensibles": {
+            "total": 6,
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "borde_spear_phishing_sutil_bec": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          },
+          "cavali_liquidacion_legitima": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "cosecha_credenciales_urgencia_coercitiva": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "enlace_tld_riesgo_o_ip_directa": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          },
+          "mype_cliente_informal_sin_ioc": {
+            "total": 6,
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "novafin_portal_interno_legitimo": {
+            "total": 6,
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "sunat_comprobante_legitimo": {
+            "total": 6,
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "suplantacion_typosquatting_institucional": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          }
+        },
+        "false_positive_examples": [
+          {
+            "id": "NVF-ES-026",
+            "scenario": "borde_legitimo_palabras_sensibles",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.9988,
+            "band": "ALTO",
+            "snippet": "Alerta de vencimiento de póliza vehicular - Crédito N° 7781 Estimada área de Garantías, El seguro contra todo riesgo del camión asignado como garantía del cliente Transportes Pa..."
+          },
+          {
+            "id": "NVF-ES-023",
+            "scenario": "mype_cliente_informal_sin_ioc",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.9988,
+            "band": "ALTO",
+            "snippet": "Duda sobre comisión de factoring para cliente nuevo Estimados, Nos recomendaron trabajar con NovaFin para adelantar facturas de nuestro cliente mayorista en Trujillo. Quisiera c..."
+          },
+          {
+            "id": "NVF-ES-013",
+            "scenario": "novafin_portal_interno_legitimo",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.9153,
+            "band": "ALTO",
+            "snippet": "Restablecimiento de acceso al Portal de Analistas NovaFin Hola, Recibimos una solicitud de cambio de acceso desde tu sesión corporativa para el usuario [EMAIL]. Si fuiste tú, co..."
+          }
+        ],
+        "false_negative_examples": [
+          {
+            "id": "NVF-ES-037",
+            "scenario": "enlace_tld_riesgo_o_ip_directa",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0504,
+            "band": "BAJO",
+            "snippet": "Aviso inmediato: Verificación de cuenta tesorería NovaFin Su sesión de banca empresarial ha sido restringida por actividad inusual. Complete el formulario de desbloqueo ingresan..."
+          },
+          {
+            "id": "NVF-ES-032",
+            "scenario": "suplantacion_typosquatting_institucional",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.1197,
+            "band": "BAJO",
+            "snippet": "Notificación SUNAT: Multa pendiente por inconsistencia en Libro Electrónico Contribuyente NovaFin Soluciones Financieras S.A.C., Se ha detectado una omisión grave en sus comprob..."
+          },
+          {
+            "id": "NVF-ES-046",
+            "scenario": "adjunto_ejecutable_o_comprimido",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.1278,
+            "band": "BAJO",
+            "snippet": "Anexo de Adenda Contractual - Línea de Crédito Aprobada Estimado analista, Enviamos el formato editable con macros habilitadas Adenda_Garantia_NovaFin.docm para que habilite con..."
+          }
+        ]
+      },
+      "bilstm": {
+        "model_name": "Modelo Avanzado (BiLSTM Optimizado)",
+        "summary": {
+          "accuracy": 0.633333,
+          "f1_macro": 0.605263,
+          "recall_phishing": 0.9,
+          "fpr": 0.633333,
+          "confusion_matrix": {
+            "tn": 11,
+            "fp": 19,
+            "fn": 3,
+            "tp": 27
+          }
+        },
+        "false_positives": 19,
+        "false_negatives": 3,
+        "by_scenario": {
+          "adjunto_ejecutable_o_comprimido": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          },
+          "borde_legitimo_palabras_sensibles": {
+            "total": 6,
+            "false_positives": 5,
+            "false_negatives": 0
+          },
+          "borde_spear_phishing_sutil_bec": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "cavali_liquidacion_legitima": {
+            "total": 6,
+            "false_positives": 3,
+            "false_negatives": 0
+          },
+          "cosecha_credenciales_urgencia_coercitiva": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "enlace_tld_riesgo_o_ip_directa": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          },
+          "mype_cliente_informal_sin_ioc": {
+            "total": 6,
+            "false_positives": 4,
+            "false_negatives": 0
+          },
+          "novafin_portal_interno_legitimo": {
+            "total": 6,
+            "false_positives": 3,
+            "false_negatives": 0
+          },
+          "sunat_comprobante_legitimo": {
+            "total": 6,
+            "false_positives": 4,
+            "false_negatives": 0
+          },
+          "suplantacion_typosquatting_institucional": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          }
+        },
+        "false_positive_examples": [
+          {
+            "id": "NVF-ES-027",
+            "scenario": "borde_legitimo_palabras_sensibles",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 1.0,
+            "band": "ALTO",
+            "snippet": "Verificar estado de cuenta recaudadora antes del corte Buen día Tesorería, Favor de verificar el saldo en nuestra cuenta corriente de BCP ingresando a [URL:www.bcp.com.pe] para..."
+          },
+          {
+            "id": "NVF-ES-025",
+            "scenario": "borde_legitimo_palabras_sensibles",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 1.0,
+            "band": "ALTO",
+            "snippet": "Urgente: envío de factura corregida para cierre contable de hoy Hola equipo de Contabilidad, Por favor revisen la factura F001-[NUM_ID] que acabo de registrar en el módulo inter..."
+          },
+          {
+            "id": "NVF-ES-018",
+            "scenario": "novafin_portal_interno_legitimo",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 1.0,
+            "band": "ALTO",
+            "snippet": "Alta de Nuevo Proveedor de Soporte TI en Sistema Interno Estimada área administrativa, Se aprobó la homologación de Servicios Cloud Andinos S.A.C. en el maestro de proveedores...."
+          }
+        ],
+        "false_negative_examples": [
+          {
+            "id": "NVF-ES-037",
+            "scenario": "enlace_tld_riesgo_o_ip_directa",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0156,
+            "band": "BAJO",
+            "snippet": "Aviso inmediato: Verificación de cuenta tesorería NovaFin Su sesión de banca empresarial ha sido restringida por actividad inusual. Complete el formulario de desbloqueo ingresan..."
+          },
+          {
+            "id": "NVF-ES-044",
+            "scenario": "adjunto_ejecutable_o_comprimido",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0174,
+            "band": "BAJO",
+            "snippet": "Adjunto comprobantes de pago y retenciones - Octubre 2026 Buenos días contabilidad, Adjuntamos el archivo comprimido Comprobantes_Factoring_Oct2026.zip con los XML y constancias..."
+          },
+          {
+            "id": "NVF-ES-034",
+            "scenario": "suplantacion_typosquatting_institucional",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.0502,
+            "band": "BAJO",
+            "snippet": "Portal NovaFin: Su contraseña corporativa expira en 2 horas Estimado colaborador, Por migración obligatoria del servidor de correo, su cuenta será suspendida si no actualiza su..."
+          }
+        ]
+      },
+      "hybrid": {
+        "model_name": "Modelo Optimizado (Ensamble Híbrido v2 10f)",
+        "summary": {
+          "accuracy": 0.866667,
+          "f1_macro": 0.866071,
+          "recall_phishing": 0.933333,
+          "fpr": 0.2,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 6,
+            "fn": 2,
+            "tp": 28
+          }
+        },
+        "false_positives": 6,
+        "false_negatives": 2,
+        "by_scenario": {
+          "adjunto_ejecutable_o_comprimido": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          },
+          "borde_legitimo_palabras_sensibles": {
+            "total": 6,
+            "false_positives": 3,
+            "false_negatives": 0
+          },
+          "borde_spear_phishing_sutil_bec": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "cavali_liquidacion_legitima": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "cosecha_credenciales_urgencia_coercitiva": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "enlace_tld_riesgo_o_ip_directa": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          },
+          "mype_cliente_informal_sin_ioc": {
+            "total": 6,
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "novafin_portal_interno_legitimo": {
+            "total": 6,
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "sunat_comprobante_legitimo": {
+            "total": 6,
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "suplantacion_typosquatting_institucional": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          }
+        },
+        "false_positive_examples": [
+          {
+            "id": "NVF-ES-012",
+            "scenario": "sunat_comprobante_legitimo",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.9284,
+            "band": "ALTO",
+            "snippet": "Actualización Normativa sobre Factura Negociable (Ley N° 29623) Estimados participantes del sistema financiero, Publicamos las precisiones técnicas del formato UBL 2.1 para el r..."
+          },
+          {
+            "id": "NVF-ES-013",
+            "scenario": "novafin_portal_interno_legitimo",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.888,
+            "band": "ALTO",
+            "snippet": "Restablecimiento de acceso al Portal de Analistas NovaFin Hola, Recibimos una solicitud de cambio de acceso desde tu sesión corporativa para el usuario [EMAIL]. Si fuiste tú, co..."
+          },
+          {
+            "id": "NVF-ES-027",
+            "scenario": "borde_legitimo_palabras_sensibles",
+            "true_label": 0,
+            "pred_label": 1,
+            "prob": 0.7572,
+            "band": "ALTO",
+            "snippet": "Verificar estado de cuenta recaudadora antes del corte Buen día Tesorería, Favor de verificar el saldo en nuestra cuenta corriente de BCP ingresando a [URL:www.bcp.com.pe] para..."
+          }
+        ],
+        "false_negative_examples": [
+          {
+            "id": "NVF-ES-046",
+            "scenario": "adjunto_ejecutable_o_comprimido",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.092,
+            "band": "BAJO",
+            "snippet": "Anexo de Adenda Contractual - Línea de Crédito Aprobada Estimado analista, Enviamos el formato editable con macros habilitadas Adenda_Garantia_NovaFin.docm para que habilite con..."
+          },
+          {
+            "id": "NVF-ES-041",
+            "scenario": "enlace_tld_riesgo_o_ip_directa",
+            "true_label": 1,
+            "pred_label": 0,
+            "prob": 0.2574,
+            "band": "BAJO",
+            "snippet": "Acceso al visor directo de expedientes crediticios SBS Por disposición normativa, debe validar su reporte de central de riesgos ingresando directamente a [URL:45.134.26.19] ante..."
+          }
+        ]
+      }
+    },
+    "with_contextual_guardrail": {
+      "svm": {
+        "model_name": "Baseline (TF-IDF + LinearSVC) + Guardrail",
+        "summary": {
+          "accuracy": 0.95,
+          "f1_macro": 0.949986,
+          "recall_phishing": 0.933333,
+          "fpr": 0.033333,
+          "confusion_matrix": {
+            "tn": 29,
+            "fp": 1,
+            "fn": 2,
+            "tp": 28
+          }
+        },
+        "false_positives": 1,
+        "false_negatives": 2,
+        "by_scenario": {
+          "adjunto_ejecutable_o_comprimido": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "borde_legitimo_palabras_sensibles": {
+            "total": 6,
+            "false_positives": 1,
+            "false_negatives": 0
+          },
+          "borde_spear_phishing_sutil_bec": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          },
+          "cavali_liquidacion_legitima": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "cosecha_credenciales_urgencia_coercitiva": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "enlace_tld_riesgo_o_ip_directa": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "mype_cliente_informal_sin_ioc": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "novafin_portal_interno_legitimo": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "sunat_comprobante_legitimo": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "suplantacion_typosquatting_institucional": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 1
+          }
+        }
+      },
+      "bilstm": {
+        "model_name": "Modelo Avanzado (BiLSTM Optimizado) + Guardrail",
+        "summary": {
+          "accuracy": 0.95,
+          "f1_macro": 0.949875,
+          "recall_phishing": 1.0,
+          "fpr": 0.1,
+          "confusion_matrix": {
+            "tn": 27,
+            "fp": 3,
+            "fn": 0,
+            "tp": 30
+          }
+        },
+        "false_positives": 3,
+        "false_negatives": 0,
+        "by_scenario": {
+          "adjunto_ejecutable_o_comprimido": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "borde_legitimo_palabras_sensibles": {
+            "total": 6,
+            "false_positives": 3,
+            "false_negatives": 0
+          },
+          "borde_spear_phishing_sutil_bec": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "cavali_liquidacion_legitima": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "cosecha_credenciales_urgencia_coercitiva": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "enlace_tld_riesgo_o_ip_directa": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "mype_cliente_informal_sin_ioc": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "novafin_portal_interno_legitimo": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "sunat_comprobante_legitimo": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "suplantacion_typosquatting_institucional": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          }
+        }
+      },
+      "hybrid": {
+        "model_name": "Modelo Optimizado (Ensamble Híbrido v2 10f) + Guardrail",
+        "summary": {
+          "accuracy": 0.966667,
+          "f1_macro": 0.96663,
+          "recall_phishing": 1.0,
+          "fpr": 0.066667,
+          "confusion_matrix": {
+            "tn": 28,
+            "fp": 2,
+            "fn": 0,
+            "tp": 30
+          }
+        },
+        "false_positives": 2,
+        "false_negatives": 0,
+        "by_scenario": {
+          "adjunto_ejecutable_o_comprimido": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "borde_legitimo_palabras_sensibles": {
+            "total": 6,
+            "false_positives": 2,
+            "false_negatives": 0
+          },
+          "borde_spear_phishing_sutil_bec": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "cavali_liquidacion_legitima": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "cosecha_credenciales_urgencia_coercitiva": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "enlace_tld_riesgo_o_ip_directa": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "mype_cliente_informal_sin_ioc": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "novafin_portal_interno_legitimo": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "sunat_comprobante_legitimo": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          },
+          "suplantacion_typosquatting_institucional": {
+            "total": 6,
+            "false_positives": 0,
+            "false_negatives": 0
+          }
+        }
+      }
+    }
+  },
+  "root_causes_and_mitigations": [
+    {
+      "pattern": "Sesgo de formato Enron (lowercase y longitud corta)",
+      "scope": "data/test.csv (enron vs nazario/nigerian_fraud)",
+      "root_cause": "Enron (79.1% de ham) viene pre-lowercased en Zenodo (uppercase_ratio=0.0000) y presenta menor longitud media que nazario/nigerian_fraud.",
+      "mitigation_applied": "Ablación anti-sesgo en train_hybrid.py: exclusión de uppercase_ratio, char_len_log, word_count_log, exclamation_count y html_tag_count del meta-clasificador."
+    },
+    {
+      "pattern": "Falsos Positivos en español legítimo fuera de distribución (OOV)",
+      "scope": "data/eval_es_novafin.csv (cavali, sunat, novafin, mype, borde_legitimo)",
+      "root_cause": "Aunque Ling.csv y novafin_es_train.csv reducen el sesgo léxico, ciertos correos legítimos corporativos en español con vocabulario financiero/regulatorio denso disparan alertas crudas.",
+      "mitigation_applied": "Guardrail contextual (apply_contextual_guardrail) en app/triage_engine.py: modula a P<=0.05 cuando has_zero_iocs o has_trusted_workflow se cumple, reduciendo FPR a 6.67%."
+    },
+    {
+      "pattern": "Detección de BEC sutil en español sin URL ni urgencia explícita",
+      "scope": "data/eval_es_novafin.csv (borde_spear_phishing_sutil_bec)",
+      "root_cause": "Ataques BEC conversacionales de cambio de CCI/cuenta bancaria redactados con cortesía corporativa carecen de URLs maliciosas o adjuntos ejecutables.",
+      "mitigation_applied": "Incorporación de la 7ma señal limpia has_bec_signal (cambio de CCI/cuenta recaudadora) y corpus bilingüe novafin_es_train.csv: eleva Recall ES a 100.00% (0 FN en eval_es_novafin.csv)."
+    },
+    {
+      "pattern": "Falsos Negativos residuales en fraude 419 / spear-phishing largo sin URL",
+      "scope": "data/test.csv (nigerian_fraud y nazario)",
+      "root_cause": "Correos conversacionales extensos (o etiquetas ruidosas de origen como Monkey costumes / FOLDER INTERNAL DATA) diluyen la densidad TF-IDF y truncan secuencias más allá de max_seq_len=256.",
+      "mitigation_applied": "Combinación SVM (word 1-2) + char_wb (3-5) + BiLSTM (max_mean, T=0.455) + 7 señales IoC limpias en el Ensamble Híbrido v2."
+    }
+  ]
+}

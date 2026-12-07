@@ -1,0 +1,164 @@
+# ==============================================================================
+# UTP AI (38350) - Sistema Inteligente de Detección de Phishing
+# Production-Grade .gitignore for NLP & Deep Learning Pipeline
+# Organization Case Study: NovaFin Soluciones Financieras S.A.C.
+# ==============================================================================
+
+# ==========================================
+# 1. Python & Bytecode
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ==========================================
+# 2. Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# 3. Large ML Data & Raw Datasets
+# ==========================================
+# Exclude raw and heavy datasets (>100MB / >25MB limits)
+data/*.csv
+data/*.tsv
+data/*.parquet
+data/*.jsonl
+data/*.feather
+data/*.h5
+data/*.hdf5
+# Whitelist documentation and directory placeholders
+!data/README.md
+!data/**/README.md
+
+# ==========================================
+# 4. Serialized Model Artifacts & Weights
+# ==========================================
+# Exclude heavy model weights and binary checkpoints (>100MB GitHub limit)
+models/*.joblib
+models/*.pt
+models/*.pth
+models/*.bin
+models/*.safetensors
+models/*.onnx
+models/distilbert_finetuned/
+models/checkpoints/
+# Whitelist model documentation and cards
+!models/README.md
+!models/**/README.md
+
+# ==========================================
+# 5. Jupyter Notebooks & Checkpoints
+# ==========================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+*-checkpoint.ipynb
+
+# ==========================================
+# 6. Streamlit Local State & Secrets
+# ==========================================
+.streamlit/secrets.toml
+.streamlit/*.local.toml
+
+# ==========================================
+# 7. Model & Library Caches
+# ==========================================
+.cache/
+huggingface/
+.huggingface/
+torch_cache/
+.torch/
+wandb/
+
+# ==========================================
+# 8. Secret Isolation & AppSec Invariants
+# ==========================================
+# Absolute ban on live credentials, tokens and certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.cer
+*.crt
+credentials.json
+token.json
+
+# ==========================================
+# 9. IDEs & Editors
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ==========================================
+# 10. Operating System Artifacts
+# ==========================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# ==========================================
+# 11. Distribution, Archives & Dumps
+# ==========================================
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.tar
+*.gz
+
+# ==========================================
+# 12. Testing & Code Coverage
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ==========================================
+# 13. Explicit Whitelist Preservation
+# ==========================================
+# Guard clauses to ensure code, reports and figures are never ignored
+!app/
+!scripts/
+!docs/
+!tasks/
+!figures/
+!figures/*.png
+!reports/
+!reports/*.json
+!reports/*.md

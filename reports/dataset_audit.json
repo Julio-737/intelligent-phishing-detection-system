@@ -1,0 +1,266 @@
+{
+  "metadata": {
+    "variant": "3A_no_commercial_spam_with_ling_3B_nigerian_fraud_plus_es_train",
+    "doi": "10.5281/zenodo.8339691",
+    "random_state": 42,
+    "split_ratios": {
+      "zenodo_train": 0.7,
+      "zenodo_val": 0.15,
+      "zenodo_test": 0.15,
+      "es_train": 0.8,
+      "es_val": 0.2,
+      "es_test": 0.0
+    },
+    "stratify_by": [
+      "source",
+      "label"
+    ],
+    "imbalance_policy": "preserve_all_clean_ham_and_use_class_weight_balanced",
+    "normalization_regex": "re.sub(r'\\s+', ' ', text.lower().strip())"
+  },
+  "raw_sources": {
+    "Nazario.csv": {
+      "filename": "Nazario.csv",
+      "source": "nazario",
+      "columns": [
+        "sender",
+        "receiver",
+        "date",
+        "subject",
+        "body",
+        "urls",
+        "label"
+      ],
+      "raw_rows": 1565,
+      "raw_label_counts": {
+        "1": 1565
+      },
+      "kept_rows_post_filter": 1565,
+      "discarded_by_label_filter": 0
+    },
+    "Nigerian_Fraud.csv": {
+      "filename": "Nigerian_Fraud.csv",
+      "source": "nigerian_fraud",
+      "columns": [
+        "sender",
+        "receiver",
+        "date",
+        "subject",
+        "body",
+        "urls",
+        "label"
+      ],
+      "raw_rows": 3332,
+      "raw_label_counts": {
+        "1": 3332
+      },
+      "kept_rows_post_filter": 3332,
+      "discarded_by_label_filter": 0
+    },
+    "SpamAssasin.csv": {
+      "filename": "SpamAssasin.csv",
+      "source": "spamassassin",
+      "columns": [
+        "sender",
+        "receiver",
+        "date",
+        "subject",
+        "body",
+        "label",
+        "urls"
+      ],
+      "raw_rows": 5809,
+      "raw_label_counts": {
+        "0": 4091,
+        "1": 1718
+      },
+      "kept_rows_post_filter": 4091,
+      "discarded_by_label_filter": 1718
+    },
+    "Enron.csv": {
+      "filename": "Enron.csv",
+      "source": "enron",
+      "columns": [
+        "subject",
+        "body",
+        "label"
+      ],
+      "raw_rows": 29767,
+      "raw_label_counts": {
+        "0": 15791,
+        "1": 13976
+      },
+      "kept_rows_post_filter": 15791,
+      "discarded_by_label_filter": 13976
+    },
+    "Ling.csv": {
+      "filename": "Ling.csv",
+      "source": "ling",
+      "columns": [
+        "subject",
+        "body",
+        "label"
+      ],
+      "raw_rows": 2859,
+      "raw_label_counts": {
+        "0": 2401,
+        "1": 458
+      },
+      "kept_rows_post_filter": 2401,
+      "discarded_by_label_filter": 458
+    }
+  },
+  "variant_3a_filter": {
+    "enron_spam_discarded": 13976,
+    "spamassassin_spam_discarded": 1718,
+    "ling_spam_discarded": 458,
+    "total_spam_discarded": 16152,
+    "post_3a_rows": 27180
+  },
+  "cleaning_cascade": {
+    "post_3a_rows": 27180,
+    "empty_or_null_dropped": 0,
+    "short_under_10_chars_dropped": 0,
+    "exact_duplicates_dropped": 14,
+    "normalized_duplicates_dropped": 358,
+    "final_clean_rows": 26808
+  },
+  "novafin_es_train_injection": {
+    "total_rows": 400,
+    "train_injected": 320,
+    "val_injected": 80,
+    "test_injected": 0,
+    "train_label_counts": {
+      "0": 160,
+      "1": 160
+    },
+    "val_label_counts": {
+      "0": 40,
+      "1": 40
+    }
+  },
+  "splits": {
+    "clean": {
+      "total": 26808,
+      "label_counts": {
+        "0": 21965,
+        "1": 4843
+      },
+      "positive_ratio": 0.180655,
+      "by_source_label": {
+        "enron": {
+          "0": 15474
+        },
+        "ling": {
+          "0": 2401
+        },
+        "nazario": {
+          "1": 1552
+        },
+        "nigerian_fraud": {
+          "1": 3291
+        },
+        "spamassassin": {
+          "0": 4090
+        }
+      }
+    },
+    "train": {
+      "total": 19083,
+      "label_counts": {
+        "0": 15534,
+        "1": 3549
+      },
+      "positive_ratio": 0.185977,
+      "by_source_label": {
+        "enron": {
+          "0": 10831
+        },
+        "ling": {
+          "0": 1680
+        },
+        "nazario": {
+          "1": 1086
+        },
+        "nigerian_fraud": {
+          "1": 2303
+        },
+        "novafin_es_train": {
+          "0": 160,
+          "1": 160
+        },
+        "spamassassin": {
+          "0": 2863
+        }
+      }
+    },
+    "val": {
+      "total": 4099,
+      "label_counts": {
+        "0": 3334,
+        "1": 765
+      },
+      "positive_ratio": 0.186631,
+      "by_source_label": {
+        "enron": {
+          "0": 2321
+        },
+        "ling": {
+          "0": 360
+        },
+        "nazario": {
+          "1": 232
+        },
+        "nigerian_fraud": {
+          "1": 493
+        },
+        "novafin_es_train": {
+          "0": 40,
+          "1": 40
+        },
+        "spamassassin": {
+          "0": 613
+        }
+      }
+    },
+    "test": {
+      "total": 4026,
+      "label_counts": {
+        "0": 3297,
+        "1": 729
+      },
+      "positive_ratio": 0.181073,
+      "by_source_label": {
+        "enron": {
+          "0": 2322
+        },
+        "ling": {
+          "0": 361
+        },
+        "nazario": {
+          "1": 234
+        },
+        "nigerian_fraud": {
+          "1": 495
+        },
+        "spamassassin": {
+          "0": 614
+        }
+      }
+    }
+  },
+  "verification": {
+    "normalized_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0,
+      "train_eval_es": 0,
+      "val_eval_es": 0,
+      "test_eval_es": 0
+    },
+    "enron_spamassassin_ling_label_1_count": 0,
+    "synthetic_in_test_count": 0,
+    "total_positives_label_1": 5043,
+    "all_checks_passed": true
+  }
+}

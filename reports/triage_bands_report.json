@@ -1,0 +1,215 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-05T18:30:38.820782",
+    "thresholds": {
+      "bajo_lt": 0.35,
+      "alto_ge": 0.75
+    }
+  },
+  "val": {
+    "total_samples": 4099,
+    "ham_0": 3334,
+    "phishing_1": 765,
+    "models": {
+      "svm": {
+        "bands": {
+          "BAJO": {
+            "total": 3332,
+            "pct_of_split": 81.2881,
+            "ham_0": 3330,
+            "phishing_1": 2
+          },
+          "MEDIO": {
+            "total": 5,
+            "pct_of_split": 0.122,
+            "ham_0": 3,
+            "phishing_1": 2
+          },
+          "ALTO": {
+            "total": 762,
+            "pct_of_split": 18.5899,
+            "ham_0": 1,
+            "phishing_1": 761
+          }
+        },
+        "operational_kpis": {
+          "attack_capture_alto_plus_medio_count": 763,
+          "attack_capture_alto_plus_medio_pct": 99.7386,
+          "attack_capture_alto_only_pct": 99.4771,
+          "critical_fn_in_bajo_count": 2,
+          "critical_fn_in_bajo_pct": 0.2614,
+          "legit_retained_medio_or_alto_count": 4,
+          "legit_retained_medio_or_alto_pct": 0.12,
+          "legit_blocked_in_alto_pct": 0.03
+        }
+      },
+      "bilstm": {
+        "bands": {
+          "BAJO": {
+            "total": 3333,
+            "pct_of_split": 81.3125,
+            "ham_0": 3326,
+            "phishing_1": 7
+          },
+          "MEDIO": {
+            "total": 5,
+            "pct_of_split": 0.122,
+            "ham_0": 3,
+            "phishing_1": 2
+          },
+          "ALTO": {
+            "total": 761,
+            "pct_of_split": 18.5655,
+            "ham_0": 5,
+            "phishing_1": 756
+          }
+        },
+        "operational_kpis": {
+          "attack_capture_alto_plus_medio_count": 758,
+          "attack_capture_alto_plus_medio_pct": 99.085,
+          "attack_capture_alto_only_pct": 98.8235,
+          "critical_fn_in_bajo_count": 7,
+          "critical_fn_in_bajo_pct": 0.915,
+          "legit_retained_medio_or_alto_count": 8,
+          "legit_retained_medio_or_alto_pct": 0.24,
+          "legit_blocked_in_alto_pct": 0.15
+        }
+      },
+      "hybrid": {
+        "bands": {
+          "BAJO": {
+            "total": 3332,
+            "pct_of_split": 81.2881,
+            "ham_0": 3331,
+            "phishing_1": 1
+          },
+          "MEDIO": {
+            "total": 6,
+            "pct_of_split": 0.1464,
+            "ham_0": 3,
+            "phishing_1": 3
+          },
+          "ALTO": {
+            "total": 761,
+            "pct_of_split": 18.5655,
+            "ham_0": 0,
+            "phishing_1": 761
+          }
+        },
+        "operational_kpis": {
+          "attack_capture_alto_plus_medio_count": 764,
+          "attack_capture_alto_plus_medio_pct": 99.8693,
+          "attack_capture_alto_only_pct": 99.4771,
+          "critical_fn_in_bajo_count": 1,
+          "critical_fn_in_bajo_pct": 0.1307,
+          "legit_retained_medio_or_alto_count": 3,
+          "legit_retained_medio_or_alto_pct": 0.09,
+          "legit_blocked_in_alto_pct": 0.0
+        }
+      }
+    }
+  },
+  "test": {
+    "total_samples": 4026,
+    "ham_0": 3297,
+    "phishing_1": 729,
+    "models": {
+      "svm": {
+        "bands": {
+          "BAJO": {
+            "total": 3296,
+            "pct_of_split": 81.8679,
+            "ham_0": 3291,
+            "phishing_1": 5
+          },
+          "MEDIO": {
+            "total": 4,
+            "pct_of_split": 0.0994,
+            "ham_0": 4,
+            "phishing_1": 0
+          },
+          "ALTO": {
+            "total": 726,
+            "pct_of_split": 18.0328,
+            "ham_0": 2,
+            "phishing_1": 724
+          }
+        },
+        "operational_kpis": {
+          "attack_capture_alto_plus_medio_count": 724,
+          "attack_capture_alto_plus_medio_pct": 99.3141,
+          "attack_capture_alto_only_pct": 99.3141,
+          "critical_fn_in_bajo_count": 5,
+          "critical_fn_in_bajo_pct": 0.6859,
+          "legit_retained_medio_or_alto_count": 6,
+          "legit_retained_medio_or_alto_pct": 0.182,
+          "legit_blocked_in_alto_pct": 0.0607
+        }
+      },
+      "bilstm": {
+        "bands": {
+          "BAJO": {
+            "total": 3303,
+            "pct_of_split": 82.0417,
+            "ham_0": 3287,
+            "phishing_1": 16
+          },
+          "MEDIO": {
+            "total": 4,
+            "pct_of_split": 0.0994,
+            "ham_0": 1,
+            "phishing_1": 3
+          },
+          "ALTO": {
+            "total": 719,
+            "pct_of_split": 17.8589,
+            "ham_0": 9,
+            "phishing_1": 710
+          }
+        },
+        "operational_kpis": {
+          "attack_capture_alto_plus_medio_count": 713,
+          "attack_capture_alto_plus_medio_pct": 97.8052,
+          "attack_capture_alto_only_pct": 97.3937,
+          "critical_fn_in_bajo_count": 16,
+          "critical_fn_in_bajo_pct": 2.1948,
+          "legit_retained_medio_or_alto_count": 10,
+          "legit_retained_medio_or_alto_pct": 0.3033,
+          "legit_blocked_in_alto_pct": 0.273
+        }
+      },
+      "hybrid": {
+        "bands": {
+          "BAJO": {
+            "total": 3298,
+            "pct_of_split": 81.9175,
+            "ham_0": 3294,
+            "phishing_1": 4
+          },
+          "MEDIO": {
+            "total": 3,
+            "pct_of_split": 0.0745,
+            "ham_0": 1,
+            "phishing_1": 2
+          },
+          "ALTO": {
+            "total": 725,
+            "pct_of_split": 18.0079,
+            "ham_0": 2,
+            "phishing_1": 723
+          }
+        },
+        "operational_kpis": {
+          "attack_capture_alto_plus_medio_count": 725,
+          "attack_capture_alto_plus_medio_pct": 99.4513,
+          "attack_capture_alto_only_pct": 99.177,
+          "critical_fn_in_bajo_count": 4,
+          "critical_fn_in_bajo_pct": 0.5487,
+          "legit_retained_medio_or_alto_count": 3,
+          "legit_retained_medio_or_alto_pct": 0.091,
+          "legit_blocked_in_alto_pct": 0.0607
+        }
+      }
+    }
+  }
+}

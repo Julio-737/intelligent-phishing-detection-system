@@ -1,0 +1,339 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-05T18:30:38.818781",
+    "evaluation_split": "data/test.csv",
+    "total_samples": 4026
+  },
+  "sources": {
+    "enron": {
+      "count": 2322,
+      "label_distribution": {
+        "ham_0": 2322,
+        "phishing_1": 0
+      },
+      "models": {
+        "svm": {
+          "accuracy": 0.999139,
+          "recall_phishing": null,
+          "fpr": 0.000861,
+          "roc_auc": null,
+          "mean_prob": 0.003528,
+          "median_prob": 0.0,
+          "confusion_matrix": {
+            "tn": 2320,
+            "fp": 2,
+            "fn": 0,
+            "tp": 0
+          },
+          "band_counts": {
+            "BAJO": 2316,
+            "MEDIO": 4,
+            "ALTO": 2
+          }
+        },
+        "bilstm": {
+          "accuracy": 0.996555,
+          "recall_phishing": null,
+          "fpr": 0.003445,
+          "roc_auc": null,
+          "mean_prob": 0.005932,
+          "median_prob": 0.001548,
+          "confusion_matrix": {
+            "tn": 2314,
+            "fp": 8,
+            "fn": 0,
+            "tp": 0
+          },
+          "band_counts": {
+            "BAJO": 2313,
+            "MEDIO": 1,
+            "ALTO": 8
+          }
+        },
+        "hybrid": {
+          "accuracy": 0.998708,
+          "recall_phishing": null,
+          "fpr": 0.001292,
+          "roc_auc": null,
+          "mean_prob": 0.002143,
+          "median_prob": 9.8e-05,
+          "confusion_matrix": {
+            "tn": 2319,
+            "fp": 3,
+            "fn": 0,
+            "tp": 0
+          },
+          "band_counts": {
+            "BAJO": 2319,
+            "MEDIO": 1,
+            "ALTO": 2
+          }
+        }
+      }
+    },
+    "ling": {
+      "count": 361,
+      "label_distribution": {
+        "ham_0": 361,
+        "phishing_1": 0
+      },
+      "models": {
+        "svm": {
+          "accuracy": 1.0,
+          "recall_phishing": null,
+          "fpr": 0.0,
+          "roc_auc": null,
+          "mean_prob": 0.001689,
+          "median_prob": 0.0,
+          "confusion_matrix": {
+            "tn": 361,
+            "fp": 0,
+            "fn": 0,
+            "tp": 0
+          },
+          "band_counts": {
+            "BAJO": 361,
+            "MEDIO": 0,
+            "ALTO": 0
+          }
+        },
+        "bilstm": {
+          "accuracy": 0.99723,
+          "recall_phishing": null,
+          "fpr": 0.00277,
+          "roc_auc": null,
+          "mean_prob": 0.006042,
+          "median_prob": 0.001674,
+          "confusion_matrix": {
+            "tn": 360,
+            "fp": 1,
+            "fn": 0,
+            "tp": 0
+          },
+          "band_counts": {
+            "BAJO": 360,
+            "MEDIO": 0,
+            "ALTO": 1
+          }
+        },
+        "hybrid": {
+          "accuracy": 1.0,
+          "recall_phishing": null,
+          "fpr": 0.0,
+          "roc_auc": null,
+          "mean_prob": 0.000606,
+          "median_prob": 0.000101,
+          "confusion_matrix": {
+            "tn": 361,
+            "fp": 0,
+            "fn": 0,
+            "tp": 0
+          },
+          "band_counts": {
+            "BAJO": 361,
+            "MEDIO": 0,
+            "ALTO": 0
+          }
+        }
+      }
+    },
+    "nazario": {
+      "count": 234,
+      "label_distribution": {
+        "ham_0": 0,
+        "phishing_1": 234
+      },
+      "models": {
+        "svm": {
+          "accuracy": 0.982906,
+          "recall_phishing": 0.982906,
+          "fpr": null,
+          "roc_auc": null,
+          "mean_prob": 0.979377,
+          "median_prob": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 4,
+            "tp": 230
+          },
+          "band_counts": {
+            "BAJO": 4,
+            "MEDIO": 0,
+            "ALTO": 230
+          }
+        },
+        "bilstm": {
+          "accuracy": 0.961538,
+          "recall_phishing": 0.961538,
+          "fpr": null,
+          "roc_auc": null,
+          "mean_prob": 0.957214,
+          "median_prob": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 9,
+            "tp": 225
+          },
+          "band_counts": {
+            "BAJO": 9,
+            "MEDIO": 2,
+            "ALTO": 223
+          }
+        },
+        "hybrid": {
+          "accuracy": 0.982906,
+          "recall_phishing": 0.982906,
+          "fpr": null,
+          "roc_auc": null,
+          "mean_prob": 0.982059,
+          "median_prob": 0.999932,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 4,
+            "tp": 230
+          },
+          "band_counts": {
+            "BAJO": 3,
+            "MEDIO": 1,
+            "ALTO": 230
+          }
+        }
+      }
+    },
+    "nigerian_fraud": {
+      "count": 495,
+      "label_distribution": {
+        "ham_0": 0,
+        "phishing_1": 495
+      },
+      "models": {
+        "svm": {
+          "accuracy": 0.99798,
+          "recall_phishing": 0.99798,
+          "fpr": null,
+          "roc_auc": null,
+          "mean_prob": 0.995638,
+          "median_prob": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 1,
+            "tp": 494
+          },
+          "band_counts": {
+            "BAJO": 1,
+            "MEDIO": 0,
+            "ALTO": 494
+          }
+        },
+        "bilstm": {
+          "accuracy": 0.985859,
+          "recall_phishing": 0.985859,
+          "fpr": null,
+          "roc_auc": null,
+          "mean_prob": 0.985192,
+          "median_prob": 1.0,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 7,
+            "tp": 488
+          },
+          "band_counts": {
+            "BAJO": 7,
+            "MEDIO": 1,
+            "ALTO": 487
+          }
+        },
+        "hybrid": {
+          "accuracy": 0.99798,
+          "recall_phishing": 0.99798,
+          "fpr": null,
+          "roc_auc": null,
+          "mean_prob": 0.995569,
+          "median_prob": 0.999936,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 0,
+            "fn": 1,
+            "tp": 494
+          },
+          "band_counts": {
+            "BAJO": 1,
+            "MEDIO": 1,
+            "ALTO": 493
+          }
+        }
+      }
+    },
+    "spamassassin": {
+      "count": 614,
+      "label_distribution": {
+        "ham_0": 614,
+        "phishing_1": 0
+      },
+      "models": {
+        "svm": {
+          "accuracy": 1.0,
+          "recall_phishing": null,
+          "fpr": 0.0,
+          "roc_auc": null,
+          "mean_prob": 0.000632,
+          "median_prob": 0.0,
+          "confusion_matrix": {
+            "tn": 614,
+            "fp": 0,
+            "fn": 0,
+            "tp": 0
+          },
+          "band_counts": {
+            "BAJO": 614,
+            "MEDIO": 0,
+            "ALTO": 0
+          }
+        },
+        "bilstm": {
+          "accuracy": 1.0,
+          "recall_phishing": null,
+          "fpr": 0.0,
+          "roc_auc": null,
+          "mean_prob": 0.002648,
+          "median_prob": 0.001742,
+          "confusion_matrix": {
+            "tn": 614,
+            "fp": 0,
+            "fn": 0,
+            "tp": 0
+          },
+          "band_counts": {
+            "BAJO": 614,
+            "MEDIO": 0,
+            "ALTO": 0
+          }
+        },
+        "hybrid": {
+          "accuracy": 1.0,
+          "recall_phishing": null,
+          "fpr": 0.0,
+          "roc_auc": null,
+          "mean_prob": 0.000847,
+          "median_prob": 9.7e-05,
+          "confusion_matrix": {
+            "tn": 614,
+            "fp": 0,
+            "fn": 0,
+            "tp": 0
+          },
+          "band_counts": {
+            "BAJO": 614,
+            "MEDIO": 0,
+            "ALTO": 0
+          }
+        }
+      }
+    }
+  }
+}

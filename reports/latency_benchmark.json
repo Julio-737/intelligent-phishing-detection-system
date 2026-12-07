@@ -1,0 +1,219 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-05T18:29:48.192307",
+    "protocol": "uniform_cpu_batch_1_repeated",
+    "batch_size": 1,
+    "warmup_samples_discarded": 20,
+    "measured_samples": 200,
+    "repetitions": 3,
+    "total_measurements_per_model": 600,
+    "sampling_strategy": "stratified_by_label",
+    "sampling_source": "data/test.csv",
+    "random_state": 42,
+    "sla_threshold_ms": 150.0,
+    "input_length_stats": {
+      "char_length": {
+        "min": 83,
+        "mean": 1752.26,
+        "p50": 1079.0,
+        "p95": 4826.95,
+        "p99": 11884.16,
+        "max": 22586
+      },
+      "word_count": {
+        "min": 17,
+        "mean": 314.49,
+        "p50": 181.0,
+        "p95": 866.55,
+        "p99": 2262.67,
+        "max": 4295
+      }
+    },
+    "network_isolation": {
+      "network_io_ms": 0.0,
+      "note": "Local CPU inference strictly isolated from IMAP SSL network I/O; network retrieval runs asynchronously in app/email_gateway.py"
+    },
+    "hardware": {
+      "device": "cpu",
+      "cpu_count": 12,
+      "torch_num_threads": 8,
+      "platform": "Windows-11-10.0.26300-SP0"
+    },
+    "versions": {
+      "python": "3.12.6",
+      "scikit_learn": "1.9.1",
+      "torch": "2.14.1+cpu",
+      "joblib": "1.6.0"
+    }
+  },
+  "models": {
+    "baseline_svm": {
+      "model_name": "Baseline (TF-IDF + LinearSVC Calibrado)",
+      "total_measurements": 600,
+      "per_repetition_p50_ms": [
+        3.6426,
+        3.5029,
+        3.5078
+      ],
+      "prep_ms": {
+        "mean": 0.8009,
+        "std": 0.4942,
+        "p50": 0.6888,
+        "p95": 1.4579,
+        "p99": 3.0225,
+        "min": 0.4045,
+        "max": 5.2447
+      },
+      "infer_ms": {
+        "mean": 3.182,
+        "std": 0.8833,
+        "p50": 2.7622,
+        "p95": 5.0921,
+        "p99": 5.8713,
+        "min": 2.5069,
+        "max": 10.2672
+      },
+      "total_ms": {
+        "mean": 3.9829,
+        "std": 1.1043,
+        "p50": 3.5428,
+        "p95": 6.2637,
+        "p99": 7.6354,
+        "min": 2.9538,
+        "max": 11.353
+      }
+    },
+    "bilstm_optimized": {
+      "model_name": "Modelo Avanzado (PyTorch BiLSTM Optimizado)",
+      "total_measurements": 600,
+      "per_repetition_p50_ms": [
+        3.7805,
+        3.6837,
+        3.7904
+      ],
+      "prep_ms": {
+        "mean": 0.2251,
+        "std": 0.1969,
+        "p50": 0.1744,
+        "p95": 0.4986,
+        "p99": 1.2562,
+        "min": 0.0452,
+        "max": 1.6756
+      },
+      "infer_ms": {
+        "mean": 3.7136,
+        "std": 1.2841,
+        "p50": 3.5719,
+        "p95": 5.6938,
+        "p99": 9.9564,
+        "min": 2.3535,
+        "max": 12.9334
+      },
+      "total_ms": {
+        "mean": 3.9386,
+        "std": 1.3197,
+        "p50": 3.7697,
+        "p95": 6.1257,
+        "p99": 10.1799,
+        "min": 2.3991,
+        "max": 13.2244
+      }
+    },
+    "hybrid_ensemble": {
+      "model_name": "Modelo Optimizado (Híbrido HybridExtraTrees)",
+      "feature_count": 10,
+      "feature_names": [
+        "prob_svm",
+        "prob_char",
+        "prob_bilstm",
+        "url_count",
+        "has_ip_url",
+        "has_suspicious_tld",
+        "has_typosquatting",
+        "has_dangerous_ext",
+        "urgency_hit_count",
+        "has_bec_signal"
+      ],
+      "total_measurements": 600,
+      "per_repetition_p50_ms": [
+        32.4295,
+        34.1799,
+        35.971
+      ],
+      "prep_ms": {
+        "mean": 5.0404,
+        "std": 4.8863,
+        "p50": 3.6856,
+        "p95": 10.9199,
+        "p99": 31.3833,
+        "min": 1.4718,
+        "max": 50.3294
+      },
+      "infer_ms": {
+        "mean": 30.3698,
+        "std": 5.3451,
+        "p50": 29.2506,
+        "p95": 38.181,
+        "p99": 46.7838,
+        "min": 20.5898,
+        "max": 63.75
+      },
+      "total_ms": {
+        "mean": 35.4102,
+        "std": 7.5328,
+        "p50": 34.0245,
+        "p95": 47.1521,
+        "p99": 64.5475,
+        "min": 22.9244,
+        "max": 82.4259
+      },
+      "component_breakdown_ms": {
+        "svm_total_ms": {
+          "mean": 5.1775,
+          "std": 1.2488,
+          "p50": 4.714,
+          "p95": 7.0858,
+          "p99": 10.2109,
+          "min": 3.3978,
+          "max": 11.8302
+        },
+        "char_total_ms": {
+          "mean": 5.0767,
+          "std": 3.0256,
+          "p50": 4.2444,
+          "p95": 9.4017,
+          "p99": 20.2341,
+          "min": 2.048,
+          "max": 31.1942
+        },
+        "bilstm_total_ms": {
+          "mean": 3.9325,
+          "std": 0.9538,
+          "p50": 3.7635,
+          "p95": 4.6754,
+          "p99": 10.0818,
+          "min": 2.7434,
+          "max": 10.8106
+        },
+        "structural_extract_ms": {
+          "mean": 0.9139,
+          "std": 1.3138,
+          "p50": 0.5775,
+          "p95": 2.2524,
+          "p99": 8.4993,
+          "min": 0.1053,
+          "max": 14.048
+        },
+        "meta_classifier_infer_ms": {
+          "mean": 20.3095,
+          "std": 4.0355,
+          "p50": 19.0066,
+          "p95": 26.1061,
+          "p99": 28.4717,
+          "min": 13.5829,
+          "max": 50.8973
+        }
+      }
+    }
+  }
+}
